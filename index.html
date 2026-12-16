@@ -3,61 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Iroda AI — 120 Kunlik Transformatsiya Mini App</title>
+  <title>Iroda AI 3.1 — Himoyalangan Yakuniy Versiya</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root { color-scheme: dark; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top right, #0f1c2e 0%, #070b14 55%, #05080f 100%);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 12% 35%, rgba(99, 102, 241, 0.13) 0%, transparent 45%),
+        linear-gradient(180deg, #070b14 0%, #04070e 100%);
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
     }
     .glass {
-      background: rgba(17, 24, 39, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
     }
-    /* 3D Isometric Cube */
-    .cube-scene {
-      width: 64px;
-      height: 64px;
-      perspective: 260px;
+    .glass-bright {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.13), rgba(15, 23, 42, 0.86));
+      border: 1px solid rgba(16, 185, 129, 0.3);
     }
+    .cube-scene { width: 64px; height: 64px; perspective: 260px; }
     .cube {
-      width: 100%;
-      height: 100%;
-      position: relative;
+      width: 100%; height: 100%; position: relative;
       transform-style: preserve-3d;
       transform: rotateX(-24deg) rotateY(36deg);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .cube-card:hover .cube,
-    .cube.spin {
-      animation: cubeSpin 5s linear infinite;
-    }
+    .cube-card:hover .cube, .cube.spin { animation: cubeSpin 6s linear infinite; }
     @keyframes cubeSpin {
       0% { transform: rotateX(-22deg) rotateY(0deg); }
       100% { transform: rotateX(-22deg) rotateY(360deg); }
     }
     .cube-face {
-      position: absolute;
-      width: 64px;
-      height: 64px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 20px;
-      backface-visibility: visible;
-      border: 1px solid rgba(255,255,255,0.22);
+      position: absolute; width: 64px; height: 64px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; backface-visibility: visible;
+      border: 1px solid rgba(255,255,255,0.24);
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.12);
     }
     .face-front  { transform: rotateY(0deg) translateZ(32px); }
     .face-back   { transform: rotateY(180deg) translateZ(32px); }
@@ -65,14 +59,8 @@
     .face-left   { transform: rotateY(-90deg) translateZ(32px); }
     .face-top    { transform: rotateX(90deg) translateZ(32px); }
     .face-bottom { transform: rotateX(-90deg) translateZ(32px); }
-
-    /* Breathing Orb */
-    .breath-orb {
-      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
-    }
-    input[type="range"] {
-      accent-color: #10b981;
-    }
+    .breath-orb { transition: transform 4s ease-in-out, box-shadow 4s ease-in-out; }
+    input[type="range"] { accent-color: #10b981; }
   </style>
 </head>
 <body class="pb-24">
@@ -80,15 +68,15 @@
   <header class="sticky top-0 z-30 glass border-b border-slate-800/80 px-4 py-3">
     <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-500/25">
           <i data-lucide="flame" class="w-5 h-5 text-slate-950"></i>
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm font-bold tracking-tight text-white">IRODA AI</h1>
+            <h1 class="text-sm font-extrabold tracking-tight text-white">IRODA AI</h1>
             <span id="headerStageBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">1/8 BOSQICH</span>
           </div>
-          <p id="headerSub" class="text-[11px] text-slate-400">120 kunlik transformatsiya</p>
+          <p id="headerRankSub" class="text-[11px] text-amber-300 font-semibold">0 XP • Boshlovchi</p>
         </div>
       </div>
       <button id="sosBtn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold transition active:scale-95">
@@ -98,55 +86,73 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
 
     <!-- TAB 1: DASHBOARD -->
     <section id="tab-dashboard" class="space-y-4">
-      <!-- Ring + Stats Hero -->
-      <div class="glass rounded-3xl p-5 relative overflow-hidden">
-        <div class="flex items-center gap-5">
+      <div class="glass glass-bright rounded-3xl p-5 relative overflow-hidden">
+        <div class="flex items-center gap-4">
           <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
             <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
               <circle cx="50" cy="50" r="42" stroke="#1e293b" stroke-width="9" fill="none"></circle>
               <circle id="ringArc" cx="50" cy="50" r="42" stroke="#10b981" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"></circle>
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span id="ringPct" class="text-xl font-extrabold text-white">0%</span>
-              <span id="ringDays" class="text-[10px] font-medium text-slate-400">0 / 120 kun</span>
+              <span id="ringPct" class="text-xl font-black text-white">0%</span>
+              <span id="ringDays" class="text-[10px] font-semibold text-slate-400">0 / 120 kun</span>
             </div>
           </div>
-          <div class="flex-1 grid grid-cols-2 gap-2.5">
-            <div class="bg-slate-900/70 rounded-2xl p-2.5 border border-slate-800">
+          <div class="flex-1 grid grid-cols-2 gap-2">
+            <div class="bg-slate-950/60 rounded-2xl p-2.5 border border-slate-800/80">
               <p class="text-[10px] uppercase tracking-wider text-slate-400">Streak</p>
-              <p id="statStreak" class="text-lg font-extrabold text-amber-400">0 kun</p>
+              <p id="statStreak" class="text-base font-extrabold text-amber-400">0 kun</p>
             </div>
-            <div class="bg-slate-900/70 rounded-2xl p-2.5 border border-slate-800">
-              <p class="text-[10px] uppercase tracking-wider text-slate-400">Vazn</p>
-              <p id="statWeight" class="text-lg font-extrabold text-sky-400">—</p>
+            <div class="bg-slate-950/60 rounded-2xl p-2.5 border border-slate-800/80">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">G'alaba Ball</p>
+              <p id="statXP" class="text-base font-extrabold text-emerald-400">0 XP</p>
             </div>
-            <div class="bg-slate-900/70 rounded-2xl p-2.5 border border-slate-800">
-              <p class="text-[10px] uppercase tracking-wider text-slate-400">Energiya</p>
-              <p id="statEnergy" class="text-lg font-extrabold text-emerald-400">0 / 5</p>
+            <div class="bg-slate-950/60 rounded-2xl p-2.5 border border-slate-800/80">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Kubik / Medal</p>
+              <p id="statCubes" class="text-base font-extrabold text-violet-400">0/8 • 0🏅</p>
             </div>
-            <div class="bg-slate-900/70 rounded-2xl p-2.5 border border-slate-800">
-              <p class="text-[10px] uppercase tracking-wider text-slate-400">Kubiklar</p>
-              <p id="statCubes" class="text-lg font-extrabold text-violet-400">0 / 8</p>
+            <div class="bg-slate-950/60 rounded-2xl p-2.5 border border-slate-800/80">
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Yengilgan SOS</p>
+              <p id="statWaves" class="text-base font-extrabold text-rose-400">0 ta</p>
             </div>
           </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-800/70 flex items-center justify-between text-xs">
+          <span class="text-slate-400">Keyingi kubikgacha:</span>
+          <span id="nextCubeCountdown" class="font-bold text-emerald-300">15 toza kun qoldi</span>
         </div>
       </div>
 
-      <!-- 15-Day Stage Heatmap -->
+      <!-- 15-Day Stage Heatmap with Stage Switcher & Day Editor -->
       <div class="glass rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 id="stageMapTitle" class="text-sm font-bold text-white">1-Bosqich Xaritasi (15 kun)</h2>
-            <p id="stageScience" class="text-xs text-slate-400 mt-0.5">Miya yangi dopamin muvozanatiga moslashmoqda.</p>
+            <h2 id="stageMapTitle" class="text-sm font-bold text-white">1-Bosqich: Asos Kubi</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Belgini tahrirlash uchun kun ustiga bosing</p>
           </div>
-          <span id="stageFraction" class="text-xs font-bold text-emerald-400">0 / 15</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="prevStageBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center">‹</button>
+            <span id="stageFraction" class="text-xs font-bold text-emerald-400 min-w-[42px] text-center">0 / 15</span>
+            <button id="nextStageBtn" type="button" class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center">›</button>
+          </div>
         </div>
         <div id="stageGrid" class="grid grid-cols-5 gap-2"></div>
+
+        <div id="dayInspector" class="hidden rounded-2xl bg-slate-900/90 border border-slate-700/80 p-3 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span id="dayInspectorText" class="font-semibold text-slate-200"></span>
+            <button id="closeInspectorBtn" type="button" class="text-slate-400 hover:text-white">✕</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button id="editDayCleanBtn" type="button" class="py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold">Toza</button>
+            <button id="editDayRelapseBtn" type="button" class="py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold">Buzildi</button>
+            <button id="deleteDayBtn" type="button" class="py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold">O'chirish</button>
+          </div>
+        </div>
       </div>
 
       <!-- Daily Check-in Card -->
@@ -156,7 +162,10 @@
             <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-400"></i>
             <span>Bugungi Hisobot</span>
           </h2>
-          <span id="todayDateLabel" class="text-xs text-slate-400"></span>
+          <div class="flex items-center gap-2">
+            <span id="todaySavedBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Saqlangan ✓</span>
+            <span id="todayDateLabel" class="text-xs text-slate-400"></span>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -190,7 +199,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs text-slate-400 mb-1" for="weightInput">Vazn (kg)</label>
-            <input id="weightInput" type="number" step="0.1" min="30" max="250" placeholder="Masalan: 72.5" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+            <input id="weightInput" type="number" step="0.1" min="30" max="250" placeholder="72.0" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1" for="triggerSelect">Asosiy sabab</label>
@@ -199,41 +208,119 @@
               <option value="Stress">Stress / Charchoq</option>
               <option value="Zerikish">Zerikish</option>
               <option value="Yolg'izlik">Tungi yolg'izlik</option>
-              <option value="Telefon">Telefon / Ijtimoiy tarmoq</option>
+              <option value="Telefon">Telefon / Video</option>
             </select>
           </div>
         </div>
 
         <div>
           <label class="block text-xs text-slate-400 mb-1" for="lessonInput">Bugungi eng katta dars (1 jumla)</label>
-          <input id="lessonInput" type="text" maxlength="140" placeholder="Masalan: Kechqurun telefonni uzoqroq qo'yish juda yordam berdi" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          <input id="lessonInput" type="text" maxlength="140" placeholder="Masalan: Kechqurun telefonni uzoqroq qo'ydim" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
         </div>
 
         <button id="saveCheckinBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition active:scale-[0.99]">
-          Bugungi natijani saqlash
+          Bugungi natijani saqlash (+50 XP)
         </button>
       </div>
     </section>
 
-    <!-- TAB 2: 8 VICTORY CUBES -->
+    <!-- TAB 2: CUBES & MEDALS -->
     <section id="tab-cubes" class="hidden space-y-4">
-      <div class="glass rounded-3xl p-4 flex items-center justify-between">
+      <div class="glass rounded-3xl p-4 flex items-center justify-between gap-2">
         <div>
           <h2 class="text-base font-bold text-white">8 Bosqich Kubiklari</h2>
-          <p class="text-xs text-slate-400">Har 15 kunlik g'alaba sizga yangi 3D kubik ochadi</p>
+          <p class="text-xs text-slate-400">Har 15 toza kunda yangi 3D kubik ochiladi</p>
         </div>
-        <button id="demoCubeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">
-          +1 kun sinov
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="clearDemoBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold">Tozalash</button>
+          <button id="demoCubeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold">+1 kun sinov</button>
+        </div>
       </div>
       <div id="cubesGrid" class="grid grid-cols-2 gap-3"></div>
+
+      <div class="glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-white">G'alaba Medallari</h2>
+          <span id="medalsCountBadge" class="text-xs font-bold text-amber-400">0 / 6</span>
+        </div>
+        <div id="medalsGrid" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
     </section>
 
-    <!-- TAB 3: TASKS -->
+    <!-- TAB 3: PHONE & CONTENT AUDIT -->
+    <section id="tab-phone" class="hidden space-y-4">
+      <div class="glass rounded-3xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="smartphone" class="w-4 h-4 text-sky-400"></i>
+            <span>Telefon va Kontent Auditi</span>
+          </h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Telefonga qancha vaqt va nimaga sarflanganini nazorat qiling</p>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-slate-400">Bugungi ekran vaqti</span>
+            <span id="screenHoursLabel" class="font-bold text-sky-400">3.0 soat</span>
+          </div>
+          <input id="screenHoursInput" type="range" min="0.5" max="12" step="0.5" value="3.0" class="w-full" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1" for="topAppSelect">Eng ko'p kirilgan joy</label>
+            <select id="topAppSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="Reels / TikTok / Shorts">Reels / TikTok / Shorts</option>
+              <option value="YouTube / Video">YouTube / Video</option>
+              <option value="Telegram / Chat">Telegram / Chat</option>
+              <option value="O'yinlar">O'yinlar</option>
+              <option value="Foydali o'qish / Ish">Foydali o'qish / Ish</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1" for="dangerTimeSelect">Xavfli vaqt oralig'i</label>
+            <select id="dangerTimeSelect" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-sky-500">
+              <option value="Yo'q">Yo'q (Nazoratda)</option>
+              <option value="Tunda (22:00+)">Tunda (22:00+)</option>
+              <option value="Ertalab uyg'onganda">Ertalab uyg'onganda</option>
+              <option value="Kunduzi bekorchilikda">Kunduzi bekorchilikda</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-400 mb-1.5">Yomon yoki chalg'ituvchi video ko'rildimi?</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-vrisk="clean" class="vrisk-btn py-2 rounded-xl border-2 border-sky-400 bg-sky-500/20 text-sky-300 text-xs font-bold">Yo'q, toza</button>
+            <button type="button" data-vrisk="mild" class="vrisk-btn py-2 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 text-xs font-bold">Biroz</button>
+            <button type="button" data-vrisk="high" class="vrisk-btn py-2 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 text-xs font-bold">Ko'p ketdi</button>
+          </div>
+        </div>
+
+        <button id="savePhoneBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20">
+          Telefon Auditini Saqlash (+20 XP)
+        </button>
+      </div>
+
+      <div class="glass rounded-3xl p-4 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-bold text-white">25 Daqiqa Telefonsiz Rejim</h3>
+          <p class="text-[11px] text-slate-400">Real vaqt taymeri — ekran o'chsa ham hisoblaydi (+30 XP)</p>
+        </div>
+        <button id="focusTimerBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold shrink-0">
+          25:00 Boshlash
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: TASKS -->
     <section id="tab-tasks" class="hidden space-y-4">
       <div class="glass rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-white">Kunlik Mashg'ulotlar</h2>
+          <div>
+            <h2 class="text-base font-bold text-white">Kunlik Mashg'ulotlar</h2>
+            <p class="text-xs text-slate-400">Har bir yangi kun uchun +10 XP (ertaga avtomatik yangilanadi)</p>
+          </div>
           <span id="tasksProgress" class="text-xs font-bold text-emerald-400">0 / 0</span>
         </div>
         <div class="flex gap-2">
@@ -244,81 +331,126 @@
       </div>
     </section>
 
-    <!-- TAB 4: ANALYTICS -->
+    <!-- TAB 5: ANALYTICS -->
     <section id="tab-stats" class="hidden space-y-4">
       <div class="glass rounded-3xl p-4 space-y-3">
-        <h2 class="text-sm font-bold text-white">Energiya va Xohish Dinamikasi</h2>
-        <div class="relative h-64">
-          <canvas id="trendChart"></canvas>
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Energiya va Xohish Dinamikasi</h2>
+          <span id="avgEnergyBadge" class="text-xs font-bold text-emerald-400">O'rtacha: 0/5</span>
         </div>
+        <div class="relative h-56"><canvas id="trendChart"></canvas></div>
+      </div>
+
+      <div class="glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Telefon Vaqti Tahlili (soat)</h2>
+          <span id="avgPhoneBadge" class="text-xs font-bold text-sky-400">Ma'lumot yo'q</span>
+        </div>
+        <div class="relative h-44"><canvas id="phoneChart"></canvas></div>
+        <div id="phoneInsightBox" class="text-xs text-slate-300 bg-slate-900/75 border border-slate-800 rounded-2xl p-3"></div>
+      </div>
+
+      <div class="glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Vazn Dinamikasi</h2>
+          <span id="weightDeltaBadge" class="text-xs font-bold text-sky-400">Ma'lumot yo'q</span>
+        </div>
+        <div class="relative h-44"><canvas id="weightChart"></canvas></div>
+      </div>
+
+      <div class="glass rounded-3xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">Asosiy Sabablar (Triggerlar)</h2>
+        <div id="triggersBreakdown" class="space-y-2.5 text-xs"></div>
       </div>
 
       <div class="glass rounded-3xl p-4 space-y-3">
         <h2 class="text-sm font-bold text-white">Kunning Eng Katta Darslari</h2>
         <div id="lessonsList" class="space-y-2 text-xs text-slate-300"></div>
       </div>
+
+      <div class="glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">Zaxira Nusxa (Backup)</h2>
+            <p class="text-[11px] text-slate-400">120 kunlik tarixingizni saqlab qo'ying</p>
+          </div>
+          <span id="cloudStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">Lokal</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="exportBtn" type="button" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white">Nusxa olish</button>
+          <button id="importToggleBtn" type="button" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-emerald-300">Tiklash</button>
+        </div>
+        <div id="importBox" class="hidden space-y-2 pt-1">
+          <textarea id="importText" rows="3" placeholder="Zaxira kodini shu yerga qo'ying..." class="w-full bg-slate-950/90 border border-slate-700 rounded-xl p-2.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500"></textarea>
+          <button id="importConfirmBtn" type="button" class="w-full py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Ma'lumotni tiklash</button>
+        </div>
+      </div>
     </section>
   </main>
 
   <!-- Bottom Navigation -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 glass border-t border-slate-800/80 px-2 py-2">
-    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
+  <nav class="fixed bottom-0 inset-x-0 z-30 glass border-t border-slate-800/80 px-1 py-2">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
       <button type="button" data-tab="dashboard" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-emerald-400">
         <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-        <span class="text-[11px] font-semibold mt-0.5">Asosiy</span>
+        <span class="text-[10px] font-semibold mt-0.5">Asosiy</span>
       </button>
       <button type="button" data-tab="cubes" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400">
         <i data-lucide="box" class="w-5 h-5"></i>
-        <span class="text-[11px] font-semibold mt-0.5">Kubiklar</span>
+        <span class="text-[10px] font-semibold mt-0.5">Kubiklar</span>
+      </button>
+      <button type="button" data-tab="phone" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400">
+        <i data-lucide="smartphone" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold mt-0.5">Telefon</span>
       </button>
       <button type="button" data-tab="tasks" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400">
         <i data-lucide="check-square" class="w-5 h-5"></i>
-        <span class="text-[11px] font-semibold mt-0.5">Vazifalar</span>
+        <span class="text-[10px] font-semibold mt-0.5">Vazifalar</span>
       </button>
       <button type="button" data-tab="stats" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-slate-400">
         <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
-        <span class="text-[11px] font-semibold mt-0.5">Tahlil</span>
+        <span class="text-[10px] font-semibold mt-0.5">Tahlil</span>
       </button>
     </div>
   </nav>
 
-  <!-- SOS Emergency Modal -->
-  <div id="sosModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass rounded-3xl max-w-md w-full p-6 space-y-5 border border-rose-500/30">
+  <!-- SOS Modal -->
+  <div id="sosModal" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-6 space-y-4 border border-rose-500/35">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-rose-300 flex items-center gap-2">
           <i data-lucide="shield-alert" class="w-5 h-5"></i>
-          <span>2 Daqiqalik Qayta Tiklanish</span>
+          <span>Qayta Tiklanish Rejimi</span>
         </h3>
-        <button id="closeSosBtn" type="button" class="text-slate-400 hover:text-white p-1">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <div class="flex items-center gap-2">
+          <span id="sosCountdown" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300">02:00</span>
+          <button id="closeSosBtn" type="button" class="text-slate-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
       </div>
-
-      <div class="flex flex-col items-center py-4 space-y-4">
+      <div class="flex flex-col items-center py-3 space-y-3">
         <div id="breathOrb" class="breath-orb w-28 h-28 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-2xl shadow-emerald-500/40 scale-100">
-          <span id="breathSec" class="text-2xl font-extrabold text-slate-950">4</span>
+          <span id="breathSec" class="text-2xl font-black text-slate-950">4</span>
         </div>
         <p id="breathText" class="text-sm font-bold text-emerald-300">Chuqur nafas oling...</p>
       </div>
-
       <div class="space-y-2 text-xs text-slate-300">
         <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">1. Hoziroq o'rningizdan turing va xonadan chiqing.</div>
         <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">2. Yuzingizni muzdek suv bilan yuving va 20 ta anjumaniya qiling.</div>
-        <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">3. Bu to'lqin atigi 5–10 daqiqa davom etadi — o'tib ketadi!</div>
+        <div class="p-3 rounded-2xl bg-slate-900/80 border border-slate-800">3. Bu to'lqin atigi 5–10 daqiqa davom etadi — siz kuchlisiz!</div>
       </div>
+      <button id="waveWinBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-sm">
+        To'lqinni yengdim! (+25 XP)
+      </button>
     </div>
   </div>
 
-  <!-- Cube Detail Modal -->
+  <!-- Cube Modal -->
   <div id="cubeModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-sm w-full p-6 space-y-4 text-center border border-amber-500/30">
       <div class="flex justify-end">
-        <button id="closeCubeModalBtn" type="button" class="text-slate-400 hover:text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <button id="closeCubeModalBtn" type="button" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="modalCubeIcon" class="text-4xl">🏆</div>
+      <div id="modalCubeIcon" class="text-5xl">🏆</div>
       <h3 id="modalCubeTitle" class="text-lg font-extrabold text-white"></h3>
       <p id="modalCubeDesc" class="text-xs text-slate-300 leading-relaxed"></p>
       <div id="modalCubeStatus" class="inline-block px-3 py-1 rounded-full text-xs font-bold"></div>
@@ -326,9 +458,36 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-emerald-500 text-slate-950 font-bold text-xs shadow-xl"></div>
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-emerald-500 text-slate-950 font-extrabold text-xs shadow-xl whitespace-nowrap"></div>
 
   <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+        if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#070b14");
+        if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#05080f");
+      } catch (e) {}
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function haptic(type) {
+      if (!tg || !tg.HapticFeedback) return;
+      try {
+        if (type === "success" || type === "warning" || type === "error") tg.HapticFeedback.notificationOccurred(type);
+        else tg.HapticFeedback.impactOccurred(type || "light");
+      } catch (e) {}
+    }
+
     const CUBES = [
       { stage: 1, days: 15, name: "Asos Kubi", color: "from-emerald-400 to-teal-600", badge: "🌱", science: "Dastlabki 15 kun — miya odatiy dopamin oqimidan chiqib, yangi neyron yo'llarini ochadi." },
       { stage: 2, days: 30, name: "Sabr Kubi", color: "from-cyan-400 to-blue-600", badge: "🥉", science: "30 kun — uyqu sifati yaxshilanadi, tonggi tetiklik va xotirjamlik qaytadi." },
@@ -340,35 +499,179 @@
       { stage: 8, days: 120, name: "Oltin Feniks", color: "from-amber-300 to-yellow-600", badge: "👑", science: "120 kun — 8 bosqich to'liq zabt etildi! Siz mutlaqo yangi hayot tarziga o'tdingiz." }
     ];
 
-    const STORAGE_KEY = "iroda_mini_app_v1";
+    const STORAGE_KEY = "iroda_mini_app_v31";
+    const PREV_KEYS = ["iroda_mini_app_v3", "iroda_mini_app_v2", "iroda_mini_app_v1"];
+    const CLOUD_META = "iroda_v31_meta";
+    const CLOUD_LOGS_A = "iroda_v31_logs_a";
+    const CLOUD_LOGS_B = "iroda_v31_logs_b";
+
     let state = {
       logs: [],
+      phoneLogs: [],
       tasks: [
-        { id: 1, title: "20 daqiqa jismoniy mashq", done: false },
-        { id: 2, title: "Yuzni muzdek suv bilan yuvish", done: false },
-        { id: 3, title: "Telefonni yotoqdan uzoq qo'yish", done: false }
+        { id: 1, title: "20 daqiqa jismoniy mashq", done: false, rewardedDate: "" },
+        { id: 2, title: "Yuzni muzdek suv bilan yuvish", done: false, rewardedDate: "" },
+        { id: 3, title: "Telefonni yotoqdan uzoq qo'yish", done: false, rewardedDate: "" }
       ],
-      selectedStatus: "clean"
+      selectedStatus: "clean",
+      selectedVideoRisk: "clean",
+      wavesSurvived: 0,
+      focusWins: 0,
+      taskXP: 0,
+      lastTaskResetDate: "",
+      focusEndAt: 0
     };
 
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) state = { ...state, ...JSON.parse(saved) };
-    } catch (e) {}
+    let selectedEditIndex = null;
+    let viewStage = null;
 
-    function saveState() {
+    function todayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+    }
+
+    function sanitizeState(raw) {
+      const cleanLogs = Array.isArray(raw.logs) ? raw.logs.slice(0, 200).map(l => ({
+        date: String(l?.date || todayISO()).slice(0, 20),
+        status: l?.status === "relapse" ? "relapse" : "clean",
+        urge: Math.min(5, Math.max(1, Number(l?.urge) || 2)),
+        energy: Math.min(5, Math.max(1, Number(l?.energy) || 4)),
+        weight: (typeof l?.weight === "number" && l.weight >= 30 && l.weight <= 250) ? l.weight : null,
+        trigger: String(l?.trigger || "Muammo yo'q").slice(0, 40),
+        lesson: String(l?.lesson || "").slice(0, 140),
+        isDemo: Boolean(l?.isDemo)
+      })) : [];
+
+      const cleanPhone = Array.isArray(raw.phoneLogs) ? raw.phoneLogs.slice(0, 200).map(p => ({
+        date: String(p?.date || todayISO()).slice(0, 20),
+        hours: Math.min(24, Math.max(0.5, Number(p?.hours) || 3)),
+        app: String(p?.app || "YouTube / Video").slice(0, 40),
+        dangerTime: String(p?.dangerTime || "Yo'q").slice(0, 40),
+        videoRisk: ["clean", "mild", "high"].includes(p?.videoRisk) ? p.videoRisk : "clean"
+      })) : [];
+
+      const cleanTasks = Array.isArray(raw.tasks) ? raw.tasks.slice(0, 40).map((t, i) => ({
+        id: Number(t?.id) || (Date.now() + i),
+        title: String(t?.title || "Vazifa").slice(0, 70),
+        done: Boolean(t?.done),
+        rewardedDate: String(t?.rewardedDate || "").slice(0, 20)
+      })) : state.tasks;
+
+      return {
+        logs: cleanLogs,
+        phoneLogs: cleanPhone,
+        tasks: cleanTasks,
+        selectedStatus: raw.selectedStatus === "relapse" ? "relapse" : "clean",
+        selectedVideoRisk: ["clean", "mild", "high"].includes(raw.selectedVideoRisk) ? raw.selectedVideoRisk : "clean",
+        wavesSurvived: Math.max(0, Number(raw.wavesSurvived) || 0),
+        focusWins: Math.max(0, Number(raw.focusWins) || 0),
+        taskXP: Math.max(0, Number(raw.taskXP) || 0),
+        lastTaskResetDate: String(raw.lastTaskResetDate || "").slice(0, 20),
+        focusEndAt: Math.max(0, Number(raw.focusEndAt) || 0)
+      };
+    }
+
+    function applyDailyTaskReset() {
+      const today = todayISO();
+      if (state.lastTaskResetDate && state.lastTaskResetDate !== today) {
+        state.tasks = state.tasks.map(t => ({ ...t, done: false }));
+        state.lastTaskResetDate = today;
+        saveLocalOnly();
+      } else if (!state.lastTaskResetDate) {
+        state.lastTaskResetDate = today;
+      }
+    }
+
+    function prefillTodayForms() {
+      const today = todayISO();
+      const todayLog = state.logs.find(l => l.date === today && !l.isDemo);
+      if (todayLog) {
+        state.selectedStatus = todayLog.status;
+        document.getElementById("urgeInput").value = todayLog.urge;
+        document.getElementById("urgeValLabel").textContent = `${todayLog.urge} / 5`;
+        document.getElementById("energyInput").value = todayLog.energy;
+        document.getElementById("energyValLabel").textContent = `${todayLog.energy} / 5`;
+        if (todayLog.weight !== null) document.getElementById("weightInput").value = todayLog.weight;
+        document.getElementById("triggerSelect").value = todayLog.trigger;
+        document.getElementById("lessonInput").value = todayLog.lesson;
+      }
+      const todayPhone = state.phoneLogs.find(p => p.date === today);
+      if (todayPhone) {
+        document.getElementById("screenHoursInput").value = todayPhone.hours;
+        document.getElementById("screenHoursLabel").textContent = `${todayPhone.hours} soat`;
+        document.getElementById("topAppSelect").value = todayPhone.app;
+        document.getElementById("dangerTimeSelect").value = todayPhone.dangerTime;
+        state.selectedVideoRisk = todayPhone.videoRisk;
+      }
+    }
+
+    function loadInitialState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const k of PREV_KEYS) {
+            raw = localStorage.getItem(k);
+            if (raw) break;
+          }
+        }
+        if (raw) state = sanitizeState(JSON.parse(raw));
+      } catch (e) {}
+
+      applyDailyTaskReset();
+      prefillTodayForms();
+
+      if (tg && tg.CloudStorage && typeof tg.CloudStorage.getItems === "function") {
+        try {
+          tg.CloudStorage.getItems([CLOUD_META, CLOUD_LOGS_A, CLOUD_LOGS_B], (err, vals) => {
+            if (!err && vals && vals[CLOUD_META]) {
+              try {
+                const meta = JSON.parse(vals[CLOUD_META]);
+                const logsA = vals[CLOUD_LOGS_A] ? JSON.parse(vals[CLOUD_LOGS_A]) : [];
+                const logsB = vals[CLOUD_LOGS_B] ? JSON.parse(vals[CLOUD_LOGS_B]) : [];
+                const mergedLogs = [...logsA, ...logsB];
+                if (mergedLogs.length >= state.logs.length) {
+                  state = sanitizeState({ ...meta, logs: mergedLogs });
+                  applyDailyTaskReset();
+                  prefillTodayForms();
+                  saveLocalOnly();
+                  render();
+                }
+                document.getElementById("cloudStatusBadge").textContent = "Telegram Cloud ✓";
+              } catch (e) {}
+            } else {
+              document.getElementById("cloudStatusBadge").textContent = "Telegram Cloud";
+            }
+          });
+        } catch (e) {}
+      }
+    }
+
+    function saveLocalOnly() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    function todayISO() {
-      return new Date().toISOString().slice(0, 10);
+    function saveState() {
+      saveLocalOnly();
+      if (tg && tg.CloudStorage) {
+        try {
+          const { logs, ...meta } = state;
+          const mid = Math.ceil(logs.length / 2);
+          const logsA = JSON.stringify(logs.slice(0, mid));
+          const logsB = JSON.stringify(logs.slice(mid));
+          const metaStr = JSON.stringify(meta);
+          if (metaStr.length < 4000) tg.CloudStorage.setItem(CLOUD_META, metaStr);
+          if (logsA.length < 4000) tg.CloudStorage.setItem(CLOUD_LOGS_A, logsA);
+          if (logsB.length < 4000) tg.CloudStorage.setItem(CLOUD_LOGS_B, logsB);
+        } catch (e) {}
+      }
     }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 2500);
+      setTimeout(() => t.classList.add("hidden"), 2600);
     }
 
     function getMetrics() {
@@ -381,33 +684,88 @@
       }
       const clamped = Math.min(120, totalLogged);
       const stage = Math.min(8, Math.floor(Math.max(0, clamped - 1) / 15) + 1);
-      const weights = state.logs.filter(l => l.weight).map(l => l.weight);
+      const weights = state.logs.filter(l => typeof l.weight === "number" && !isNaN(l.weight)).map(l => ({ date: l.date, weight: l.weight }));
       const avgE = totalLogged ? (state.logs.reduce((a, b) => a + b.energy, 0) / totalLogged).toFixed(1) : "0";
-      const unlockedCubes = Math.floor(cleanLogs / 15);
-      return { totalLogged, cleanLogs, streak, clamped, stage, weights, avgE, unlockedCubes };
+      const unlockedCubes = Math.min(8, Math.floor(cleanLogs / 15));
+      const nextTarget = Math.min(120, (unlockedCubes + 1) * 15);
+      const toNextCube = unlockedCubes >= 8 ? 0 : Math.max(0, nextTarget - cleanLogs);
+      const hasDemo = state.logs.some(l => l.isDemo);
+
+      const cleanPhoneDays = (state.phoneLogs || []).filter(p => p.videoRisk === "clean").length;
+      const xp = (cleanLogs * 50) + ((state.wavesSurvived || 0) * 25) + (cleanPhoneDays * 20) + ((state.focusWins || 0) * 30) + (state.taskXP || 0);
+
+      let rank = "Boshlovchi";
+      if (xp >= 4500) rank = "Afsona";
+      else if (xp >= 2500) rank = "Temir Iroda";
+      else if (xp >= 1200) rank = "Jangchi";
+      else if (xp >= 400) rank = "Irodali";
+
+      const medals = [
+        { icon: "🥇", title: "3 Kunlik Start", desc: "3 kun ketma-ket toza", unlocked: streak >= 3 },
+        { icon: "⚡", title: "SOS Qahramoni", desc: "Kamida 3 ta to'lqinni yengish", unlocked: (state.wavesSurvived || 0) >= 3 },
+        { icon: "📵", title: "Telefon Ustasi", desc: "3 marta toza telefon auditi", unlocked: cleanPhoneDays >= 3 },
+        { icon: "🔥", title: "7 Kunlik Zanjir", desc: "1 hafta uzluksiz intizom", unlocked: streak >= 7 },
+        { icon: "💎", title: "30 Kunlik Sabr", desc: "30 kunlik marra zabti", unlocked: cleanLogs >= 30 },
+        { icon: "👑", title: "120 Kun Afsonasi", desc: "To'liq 8 bosqich g'alabasi", unlocked: cleanLogs >= 120 }
+      ];
+      const unlockedMedals = medals.filter(x => x.unlocked).length;
+
+      return { totalLogged, cleanLogs, streak, clamped, stage, weights, avgE, unlockedCubes, toNextCube, hasDemo, xp, rank, medals, unlockedMedals };
     }
 
-    let chartInstance = null;
+    let trendChartInstance = null;
+    let weightChartInstance = null;
+    let phoneChartInstance = null;
+
+    function syncStatusButtons() {
+      const btnClean = document.getElementById("btnClean");
+      const btnRelapse = document.getElementById("btnRelapse");
+      if (state.selectedStatus === "clean") {
+        btnClean.className = "py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-500/20 text-emerald-300 font-bold text-sm transition flex items-center justify-center gap-1.5";
+        btnRelapse.className = "py-3 rounded-2xl border border-slate-700 bg-slate-900/60 text-slate-300 font-bold text-sm transition flex items-center justify-center gap-1.5";
+      } else {
+        btnRelapse.className = "py-3 rounded-2xl border-2 border-rose-500 bg-rose-500/20 text-rose-300 font-bold text-sm transition flex items-center justify-center gap-1.5";
+        btnClean.className = "py-3 rounded-2xl border border-slate-700 bg-slate-900/60 text-slate-300 font-bold text-sm transition flex items-center justify-center gap-1.5";
+      }
+    }
+
+    function syncVideoRiskButtons() {
+      document.querySelectorAll(".vrisk-btn").forEach(b => {
+        const active = b.dataset.vrisk === state.selectedVideoRisk;
+        b.className = active
+          ? "vrisk-btn py-2 rounded-xl border-2 border-sky-400 bg-sky-500/20 text-sky-300 text-xs font-bold"
+          : "vrisk-btn py-2 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-300 text-xs font-bold";
+      });
+    }
 
     function render() {
       const m = getMetrics();
+      if (viewStage === null) viewStage = m.stage;
+      const today = todayISO();
+      const todayLog = state.logs.find(l => l.date === today && !l.isDemo);
+
       const pct = Math.round((m.clamped / 120) * 100);
       document.getElementById("headerStageBadge").textContent = `${m.stage}/8 BOSQICH`;
+      document.getElementById("headerRankSub").textContent = `${m.xp} XP • ${m.rank}`;
       document.getElementById("ringPct").textContent = `${pct}%`;
       document.getElementById("ringDays").textContent = `${m.clamped} / 120 kun`;
       document.getElementById("ringArc").style.strokeDashoffset = 263.89 * (1 - m.clamped / 120);
 
       document.getElementById("statStreak").textContent = `${m.streak} kun`;
-      document.getElementById("statWeight").textContent = m.weights.length ? `${m.weights[m.weights.length - 1]} kg` : "—";
-      document.getElementById("statEnergy").textContent = `${m.avgE} / 5`;
-      document.getElementById("statCubes").textContent = `${m.unlockedCubes} / 8`;
-      document.getElementById("todayDateLabel").textContent = todayISO();
+      document.getElementById("statXP").textContent = `${m.xp} XP`;
+      document.getElementById("statCubes").textContent = `${m.unlockedCubes}/8 • ${m.unlockedMedals}🏅`;
+      document.getElementById("statWaves").textContent = `${state.wavesSurvived || 0} ta`;
+      document.getElementById("nextCubeCountdown").textContent = m.unlockedCubes >= 8 ? "Barcha 8 kubik ochilgan!" : `${m.toNextCube} toza kun qoldi`;
+
+      document.getElementById("todayDateLabel").textContent = today;
+      document.getElementById("todaySavedBadge").classList.toggle("hidden", !todayLog);
+      document.getElementById("saveCheckinBtn").textContent = todayLog ? "Bugungi natijani yangilash" : "Bugungi natijani saqlash (+50 XP)";
+      document.getElementById("clearDemoBtn").classList.toggle("hidden", !m.hasDemo);
 
       // Stage 15-day map
-      const stageObj = CUBES[m.stage - 1];
-      document.getElementById("stageMapTitle").textContent = `${m.stage}-Bosqich: ${stageObj.name}`;
-      document.getElementById("stageScience").textContent = stageObj.science;
-      const startIdx = (m.stage - 1) * 15;
+      const stageObj = CUBES[viewStage - 1];
+      document.getElementById("stageMapTitle").textContent = `${viewStage}-Bosqich: ${stageObj.name}`;
+      const startIdx = (viewStage - 1) * 15;
       const stageLogs = state.logs.slice(startIdx, startIdx + 15);
       document.getElementById("stageFraction").textContent = `${stageLogs.length} / 15`;
 
@@ -415,28 +773,42 @@
       grid.innerHTML = "";
       for (let i = 0; i < 15; i++) {
         const log = stageLogs[i];
-        const cell = document.createElement("div");
+        const globalIdx = startIdx + i;
+        const cell = document.createElement("button");
+        cell.type = "button";
         let cls = "bg-slate-900/70 border-slate-800 text-slate-500";
         if (log) {
           cls = log.status === "clean"
             ? "bg-emerald-500/25 border-emerald-500/60 text-emerald-300 shadow-sm shadow-emerald-500/20"
             : "bg-rose-500/25 border-rose-500/60 text-rose-300";
-        } else if (i === stageLogs.length) {
+        } else if (viewStage === m.stage && i === stageLogs.length) {
           cls = "bg-amber-500/20 border-amber-500/60 text-amber-300 animate-pulse";
         }
-        cell.className = `h-10 rounded-xl border flex items-center justify-center text-xs font-bold ${cls}`;
-        cell.textContent = i + 1;
+        cell.className = `h-10 rounded-xl border flex items-center justify-center text-xs font-bold transition active:scale-95 ${cls}`;
+        cell.textContent = String(i + 1);
+        cell.addEventListener("click", () => {
+          const insp = document.getElementById("dayInspector");
+          if (!log) {
+            selectedEditIndex = null;
+            insp.classList.add("hidden");
+            return;
+          }
+          haptic("light");
+          selectedEditIndex = globalIdx;
+          document.getElementById("dayInspectorText").textContent = `${i + 1}-kun (${log.date}) • ${log.status === "clean" ? "Toza" : "Buzildi"}`;
+          insp.classList.remove("hidden");
+        });
         grid.appendChild(cell);
       }
 
-      // Render Cubes
+      // Cubes
       const cubesGrid = document.getElementById("cubesGrid");
       cubesGrid.innerHTML = "";
       CUBES.forEach(c => {
         const unlocked = m.cleanLogs >= c.days;
         const card = document.createElement("button");
         card.type = "button";
-        card.className = `cube-card glass rounded-3xl p-4 flex flex-col items-center text-center gap-3 transition active:scale-95 ${unlocked ? "border-amber-400/40" : "opacity-60"}`;
+        card.className = `cube-card glass rounded-3xl p-4 flex flex-col items-center text-center gap-3 transition active:scale-95 ${unlocked ? "border-amber-400/40" : "opacity-65"}`;
         const faceBg = unlocked ? `bg-gradient-to-br ${c.color} text-slate-950` : "bg-slate-800/90 text-slate-500";
         card.innerHTML = `
           <div class="cube-scene my-1">
@@ -450,7 +822,7 @@
             </div>
           </div>
           <div>
-            <p class="text-xs font-extrabold text-white">${c.stage}-Bosqich: ${c.name}</p>
+            <p class="text-xs font-extrabold text-white">${c.stage}-Bosqich: ${escapeHTML(c.name)}</p>
             <p class="text-[11px] mt-0.5 ${unlocked ? 'text-emerald-400 font-bold' : 'text-slate-400'}">
               ${unlocked ? 'Ochilgan!' : `${c.days} toza kun kerak`}
             </p>
@@ -460,7 +832,17 @@
         cubesGrid.appendChild(card);
       });
 
-      // Render Tasks
+      // Medals
+      document.getElementById("medalsCountBadge").textContent = `${m.unlockedMedals} / ${m.medals.length}`;
+      document.getElementById("medalsGrid").innerHTML = m.medals.map(md => `
+        <div class="p-3 rounded-2xl border ${md.unlocked ? 'bg-amber-500/15 border-amber-400/40' : 'bg-slate-900/60 border-slate-800 opacity-55'}">
+          <div class="text-2xl mb-1">${md.icon}</div>
+          <p class="text-xs font-bold text-white">${escapeHTML(md.title)}</p>
+          <p class="text-[10px] text-slate-400 mt-0.5">${escapeHTML(md.desc)}</p>
+        </div>
+      `).join("");
+
+      // Tasks (XSS-safe DOM creation)
       const tasksList = document.getElementById("tasksList");
       tasksList.innerHTML = "";
       const doneCnt = state.tasks.filter(t => t.done).length;
@@ -468,67 +850,195 @@
       state.tasks.forEach(t => {
         const row = document.createElement("div");
         row.className = "flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-900/75 border border-slate-800";
-        row.innerHTML = `
-          <button type="button" class="flex-1 flex items-center gap-2.5 text-left">
-            <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs ${t.done ? 'bg-emerald-500 border-emerald-500 text-slate-950 font-bold' : 'border-slate-600'}">${t.done ? '✓' : ''}</span>
-            <span class="text-sm ${t.done ? 'line-through text-slate-500' : 'text-slate-200'}">${t.title}</span>
-          </button>
-          <button type="button" class="del-task text-slate-500 hover:text-rose-400 p-1">✕</button>
-        `;
-        row.querySelector("button").addEventListener("click", () => {
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "flex-1 flex items-center gap-2.5 text-left";
+
+        const box = document.createElement("span");
+        box.className = `w-5 h-5 rounded-md border flex items-center justify-center text-xs ${t.done ? 'bg-emerald-500 border-emerald-500 text-slate-950 font-bold' : 'border-slate-600'}`;
+        box.textContent = t.done ? "✓" : "";
+
+        const label = document.createElement("span");
+        label.className = `text-sm ${t.done ? 'line-through text-slate-500' : 'text-slate-200'}`;
+        label.textContent = t.title;
+
+        toggleBtn.appendChild(box);
+        toggleBtn.appendChild(label);
+        toggleBtn.addEventListener("click", () => {
           t.done = !t.done;
+          if (t.done && t.rewardedDate !== today) {
+            t.rewardedDate = today;
+            state.taskXP = (state.taskXP || 0) + 10;
+            showToast("+10 XP qo'shildi!");
+          }
+          haptic("light");
           saveState();
           render();
         });
-        row.querySelector(".del-task").addEventListener("click", () => {
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "text-slate-500 hover:text-rose-400 p-1";
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", () => {
+          haptic("warning");
           state.tasks = state.tasks.filter(x => x.id !== t.id);
           saveState();
           render();
         });
+
+        row.appendChild(toggleBtn);
+        row.appendChild(delBtn);
         tasksList.appendChild(row);
       });
 
-      // Render Lessons
+      // Analytics Badges & Phone Insights (XSS-safe)
+      document.getElementById("avgEnergyBadge").textContent = `O'rtacha: ${m.avgE}/5`;
+      if (m.weights.length >= 2) {
+        const diff = (m.weights[m.weights.length - 1].weight - m.weights[0].weight).toFixed(1);
+        document.getElementById("weightDeltaBadge").textContent = `${diff > 0 ? "+" : ""}${diff} kg`;
+      } else if (m.weights.length === 1) {
+        document.getElementById("weightDeltaBadge").textContent = `${m.weights[0].weight} kg`;
+      } else {
+        document.getElementById("weightDeltaBadge").textContent = "Ma'lumot yo'q";
+      }
+
+      const pLogs = state.phoneLogs || [];
+      const insightBox = document.getElementById("phoneInsightBox");
+      if (pLogs.length) {
+        const avgH = (pLogs.reduce((a, b) => a + b.hours, 0) / pLogs.length).toFixed(1);
+        document.getElementById("avgPhoneBadge").textContent = `O'rtacha: ${avgH} soat`;
+        const appCounts = {};
+        pLogs.forEach(p => { appCounts[p.app] = (appCounts[p.app] || 0) + 1; });
+        const topApp = Object.entries(appCounts).sort((a, b) => b[1] - a[1])[0][0];
+        const riskyCount = pLogs.filter(p => p.videoRisk !== "clean").length;
+        insightBox.innerHTML = `Eng ko'p vaqt: <strong class="text-sky-300">${escapeHTML(topApp)}</strong> • Chalg'ituvchi video qayd etilgan kunlar: <strong class="${riskyCount ? 'text-rose-300' : 'text-emerald-300'}">${riskyCount} ta</strong>.`;
+      } else {
+        document.getElementById("avgPhoneBadge").textContent = "Ma'lumot yo'q";
+        insightBox.textContent = "Telefon bo'limidan kunlik ekran vaqtingizni kiriting — tahlil shu yerda chiqadi.";
+      }
+
+      renderTriggers();
+
       const lessonsList = document.getElementById("lessonsList");
       const withLessons = state.logs.filter(l => l.lesson).slice(-5).reverse();
       lessonsList.innerHTML = withLessons.length
-        ? withLessons.map(l => `<div class="p-3 rounded-2xl bg-slate-900/75 border border-slate-800"><span class="text-emerald-400 font-bold">${l.date}:</span> ${l.lesson}</div>`).join("")
-        : `<p class="text-slate-500">Hali darslar kiritilmagan. Bugungi hisobotda 1 jumla yozib qoldiring.</p>`;
+        ? withLessons.map(l => `<div class="p-3 rounded-2xl bg-slate-900/75 border border-slate-800"><span class="text-emerald-400 font-bold">${escapeHTML(l.date)}:</span> ${escapeHTML(l.lesson)}</div>`).join("")
+        : `<p class="text-slate-500">Hali darslar kiritilmagan.</p>`;
 
-      renderChart();
+      syncStatusButtons();
+      syncVideoRiskButtons();
+      renderCharts();
     }
 
-    function renderChart() {
-      const canvas = document.getElementById("trendChart");
-      if (!canvas) return;
-      const recent = state.logs.slice(-10);
-      const labels = recent.length ? recent.map((_, i) => `${i + 1}-kun`) : ["1-kun"];
-      const energyData = recent.length ? recent.map(l => l.energy) : [0];
-      const urgeData = recent.length ? recent.map(l => l.urge) : [0];
-
-      if (chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(canvas, {
-        type: "line",
-        data: {
-          labels,
-          datasets: [
-            { label: "Energiya", data: energyData, borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.15)", tension: 0.35, fill: true },
-            { label: "Xohish", data: urgeData, borderColor: "#a78bfa", backgroundColor: "rgba(167,139,250,0.1)", tension: 0.35, fill: true }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            y: { min: 0, max: 5, grid: { color: "rgba(148,163,184,0.1)" }, ticks: { color: "#94a3b8" } },
-            x: { grid: { display: false }, ticks: { color: "#94a3b8" } }
-          },
-          plugins: { legend: { labels: { color: "#e2e8f0" } } }
-        }
+    function renderTriggers() {
+      const box = document.getElementById("triggersBreakdown");
+      const counts = {};
+      state.logs.forEach(l => {
+        if (l.trigger && l.trigger !== "Muammo yo'q") counts[l.trigger] = (counts[l.trigger] || 0) + 1;
       });
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) {
+        box.innerHTML = `<p class="text-slate-500">Hozircha salbiy sabablar qayd etilmagan.</p>`;
+        return;
+      }
+      const max = entries[0][1];
+      box.innerHTML = entries.map(([name, cnt]) => {
+        const w = Math.round((cnt / max) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-slate-300">
+              <span>${escapeHTML(name)}</span>
+              <span class="font-bold text-amber-300">${cnt} marta</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-900 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-500" style="width:${w}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCharts() {
+      if (typeof Chart === "undefined") return;
+
+      const tCanvas = document.getElementById("trendChart");
+      if (tCanvas) {
+        const recent = state.logs.slice(-14);
+        const labels = recent.length ? recent.map((_, i) => `${i + 1}-kun`) : ["1-kun"];
+        const energyData = recent.length ? recent.map(l => l.energy) : [0];
+        const urgeData = recent.length ? recent.map(l => l.urge) : [0];
+        if (trendChartInstance) trendChartInstance.destroy();
+        trendChartInstance = new Chart(tCanvas, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              { label: "Energiya", data: energyData, borderColor: "#10b981", backgroundColor: "rgba(16,185,129,0.16)", tension: 0.35, fill: true },
+              { label: "Xohish", data: urgeData, borderColor: "#a78bfa", backgroundColor: "rgba(167,139,250,0.12)", tension: 0.35, fill: true }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: {
+              y: { min: 0, max: 5, grid: { color: "rgba(148,163,184,0.1)" }, ticks: { color: "#94a3b8" } },
+              x: { grid: { display: false }, ticks: { color: "#94a3b8" } }
+            },
+            plugins: { legend: { labels: { color: "#e2e8f0" } } }
+          }
+        });
+      }
+
+      const pCanvas = document.getElementById("phoneChart");
+      if (pCanvas) {
+        const pRecent = (state.phoneLogs || []).slice(-10);
+        const labels = pRecent.length ? pRecent.map(p => p.date.slice(5)) : ["—"];
+        const hours = pRecent.length ? pRecent.map(p => p.hours) : [0];
+        if (phoneChartInstance) phoneChartInstance.destroy();
+        phoneChartInstance = new Chart(pCanvas, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{ label: "Ekran vaqti (soat)", data: hours, backgroundColor: "rgba(56,189,248,0.65)", borderRadius: 8 }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: {
+              y: { min: 0, grid: { color: "rgba(148,163,184,0.1)" }, ticks: { color: "#94a3b8" } },
+              x: { grid: { display: false }, ticks: { color: "#94a3b8" } }
+            },
+            plugins: { legend: { labels: { color: "#e2e8f0" } } }
+          }
+        });
+      }
+
+      const wCanvas = document.getElementById("weightChart");
+      if (wCanvas) {
+        const weights = state.logs.filter(l => typeof l.weight === "number" && !isNaN(l.weight)).slice(-14);
+        const labels = weights.length ? weights.map(l => l.date.slice(5)) : ["—"];
+        const data = weights.length ? weights.map(l => l.weight) : [0];
+        if (weightChartInstance) weightChartInstance.destroy();
+        weightChartInstance = new Chart(wCanvas, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [{ label: "Vazn (kg)", data, borderColor: "#38bdf8", backgroundColor: "rgba(56,189,248,0.14)", tension: 0.3, fill: true }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            scales: {
+              y: { grid: { color: "rgba(148,163,184,0.1)" }, ticks: { color: "#94a3b8" } },
+              x: { grid: { display: false }, ticks: { color: "#94a3b8" } }
+            },
+            plugins: { legend: { labels: { color: "#e2e8f0" } } }
+          }
+        });
+      }
     }
 
     function openCubeModal(cube, unlocked) {
+      haptic(unlocked ? "success" : "light");
       document.getElementById("modalCubeIcon").textContent = cube.badge;
       document.getElementById("modalCubeTitle").textContent = `${cube.stage}-Bosqich: ${cube.name}`;
       document.getElementById("modalCubeDesc").textContent = cube.science;
@@ -536,134 +1046,286 @@
       st.textContent = unlocked ? "Ochilgan! Tabriklaymiz!" : `${cube.days} ta toza kun bilan ochiladi`;
       st.className = `inline-block px-3 py-1 rounded-full text-xs font-bold ${unlocked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}`;
       document.getElementById("cubeModal").classList.remove("hidden");
-      if (unlocked && typeof confetti === "function") confetti({ particleCount: 45, spread: 60, origin: { y: 0.6 } });
+      if (unlocked && typeof confetti === "function") confetti({ particleCount: 55, spread: 65, origin: { y: 0.6 } });
     }
 
-    // Event Listeners
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        haptic("light");
         const target = btn.dataset.tab;
-        ["dashboard", "cubes", "tasks", "stats"].forEach(t => {
+        ["dashboard", "cubes", "phone", "tasks", "stats"].forEach(t => {
           document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== target);
         });
         document.querySelectorAll(".nav-btn").forEach(b => {
           b.classList.toggle("text-emerald-400", b === btn);
           b.classList.toggle("text-slate-400", b !== btn);
         });
-        if (target === "stats") renderChart();
+        if (target === "stats") renderCharts();
       });
     });
 
-    const btnClean = document.getElementById("btnClean");
-    const btnRelapse = document.getElementById("btnRelapse");
-    btnClean.addEventListener("click", () => {
-      state.selectedStatus = "clean";
-      btnClean.className = "py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-500/20 text-emerald-300 font-bold text-sm transition flex items-center justify-center gap-1.5";
-      btnRelapse.className = "py-3 rounded-2xl border border-slate-700 bg-slate-900/60 text-slate-300 font-bold text-sm transition flex items-center justify-center gap-1.5";
+    document.getElementById("prevStageBtn").addEventListener("click", () => {
+      if (viewStage > 1) { viewStage--; haptic("light"); render(); }
     });
-    btnRelapse.addEventListener("click", () => {
-      state.selectedStatus = "relapse";
-      btnRelapse.className = "py-3 rounded-2xl border-2 border-rose-500 bg-rose-500/20 text-rose-300 font-bold text-sm transition flex items-center justify-center gap-1.5";
-      btnClean.className = "py-3 rounded-2xl border border-slate-700 bg-slate-900/60 text-slate-300 font-bold text-sm transition flex items-center justify-center gap-1.5";
+    document.getElementById("nextStageBtn").addEventListener("click", () => {
+      if (viewStage < 8) { viewStage++; haptic("light"); render(); }
     });
 
-    document.getElementById("urgeInput").addEventListener("input", e => {
-      document.getElementById("urgeValLabel").textContent = `${e.target.value} / 5`;
+    document.getElementById("closeInspectorBtn").addEventListener("click", () => {
+      selectedEditIndex = null;
+      document.getElementById("dayInspector").classList.add("hidden");
     });
-    document.getElementById("energyInput").addEventListener("input", e => {
-      document.getElementById("energyValLabel").textContent = `${e.target.value} / 5`;
+    document.getElementById("editDayCleanBtn").addEventListener("click", () => {
+      if (selectedEditIndex === null || !state.logs[selectedEditIndex]) return;
+      state.logs[selectedEditIndex].status = "clean";
+      saveState(); render(); haptic("success"); showToast("Kun 'Toza' ga o'zgartirildi");
+    });
+    document.getElementById("editDayRelapseBtn").addEventListener("click", () => {
+      if (selectedEditIndex === null || !state.logs[selectedEditIndex]) return;
+      state.logs[selectedEditIndex].status = "relapse";
+      saveState(); render(); haptic("warning"); showToast("Kun 'Buzildi' ga o'zgartirildi");
+    });
+    document.getElementById("deleteDayBtn").addEventListener("click", () => {
+      if (selectedEditIndex === null || !state.logs[selectedEditIndex]) return;
+      state.logs.splice(selectedEditIndex, 1);
+      selectedEditIndex = null;
+      document.getElementById("dayInspector").classList.add("hidden");
+      saveState(); render(); haptic("warning"); showToast("Tanlangan kun o'chirildi");
+    });
+
+    document.getElementById("btnClean").addEventListener("click", () => { haptic("light"); state.selectedStatus = "clean"; syncStatusButtons(); });
+    document.getElementById("btnRelapse").addEventListener("click", () => { haptic("warning"); state.selectedStatus = "relapse"; syncStatusButtons(); });
+
+    document.getElementById("urgeInput").addEventListener("input", e => { document.getElementById("urgeValLabel").textContent = `${e.target.value} / 5`; });
+    document.getElementById("energyInput").addEventListener("input", e => { document.getElementById("energyValLabel").textContent = `${e.target.value} / 5`; });
+    document.getElementById("screenHoursInput").addEventListener("input", e => { document.getElementById("screenHoursLabel").textContent = `${e.target.value} soat`; });
+
+    document.querySelectorAll(".vrisk-btn").forEach(b => {
+      b.addEventListener("click", () => { haptic("light"); state.selectedVideoRisk = b.dataset.vrisk; syncVideoRiskButtons(); });
+    });
+
+    document.getElementById("savePhoneBtn").addEventListener("click", () => {
+      const today = todayISO();
+      const entry = {
+        date: today,
+        hours: Number(document.getElementById("screenHoursInput").value),
+        app: document.getElementById("topAppSelect").value,
+        dangerTime: document.getElementById("dangerTimeSelect").value,
+        videoRisk: state.selectedVideoRisk
+      };
+      if (!Array.isArray(state.phoneLogs)) state.phoneLogs = [];
+      const idx = state.phoneLogs.findIndex(p => p.date === today);
+      if (idx >= 0) state.phoneLogs[idx] = entry;
+      else state.phoneLogs.push(entry);
+      saveState(); render(); haptic("success");
+      showToast(entry.videoRisk === "clean" ? "Telefon auditi saqlandi! (+20 XP)" : "Telefon auditi saqlandi!");
+    });
+
+    // Real-time Date.now() Focus Timer (25 min)
+    let focusInterval = null;
+    function tickFocusTimer() {
+      const btn = document.getElementById("focusTimerBtn");
+      if (!state.focusEndAt) {
+        btn.textContent = "25:00 Boshlash";
+        if (focusInterval) { clearInterval(focusInterval); focusInterval = null; }
+        return;
+      }
+      const left = Math.ceil((state.focusEndAt - Date.now()) / 1000);
+      if (left <= 0) {
+        state.focusEndAt = 0;
+        state.focusWins = (state.focusWins || 0) + 1;
+        saveState();
+        render();
+        btn.textContent = "25:00 Boshlash";
+        clearInterval(focusInterval);
+        focusInterval = null;
+        haptic("success");
+        if (typeof confetti === "function") confetti({ particleCount: 70, spread: 70, origin: { y: 0.6 } });
+        showToast("Fokus yakunlandi! +30 XP!");
+        return;
+      }
+      const mm = String(Math.floor(left / 60)).padStart(2, "0");
+      const ss = String(left % 60).padStart(2, "0");
+      btn.textContent = `${mm}:${ss} To'xtatish`;
+    }
+
+    document.getElementById("focusTimerBtn").addEventListener("click", () => {
+      if (state.focusEndAt) {
+        state.focusEndAt = 0;
+        saveState();
+        tickFocusTimer();
+        return;
+      }
+      haptic("medium");
+      state.focusEndAt = Date.now() + 25 * 60 * 1000;
+      saveState();
+      tickFocusTimer();
+      focusInterval = setInterval(tickFocusTimer, 1000);
     });
 
     document.getElementById("saveCheckinBtn").addEventListener("click", () => {
       const prevCubes = getMetrics().unlockedCubes;
+      const today = todayISO();
       const weightVal = parseFloat(document.getElementById("weightInput").value);
-      state.logs.push({
-        date: todayISO(),
+      const entry = {
+        date: today,
         status: state.selectedStatus,
         urge: Number(document.getElementById("urgeInput").value),
         energy: Number(document.getElementById("energyInput").value),
-        weight: isNaN(weightVal) ? null : weightVal,
+        weight: (!isNaN(weightVal) && weightVal >= 30 && weightVal <= 250) ? weightVal : null,
         trigger: document.getElementById("triggerSelect").value,
-        lesson: document.getElementById("lessonInput").value.trim()
-      });
-      document.getElementById("lessonInput").value = "";
+        lesson: document.getElementById("lessonInput").value.trim().slice(0, 140),
+        isDemo: false
+      };
+      const idx = state.logs.findIndex(l => l.date === today && !l.isDemo);
+      if (idx >= 0) state.logs[idx] = entry;
+      else state.logs.push(entry);
+
+      viewStage = getMetrics().stage;
       saveState();
       render();
       const newCubes = getMetrics().unlockedCubes;
       if (newCubes > prevCubes) {
-        if (typeof confetti === "function") confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+        haptic("success");
+        if (typeof confetti === "function") confetti({ particleCount: 95, spread: 80, origin: { y: 0.6 } });
         showToast(`Tabriklaymiz! ${newCubes}-bosqich kubigi ochildi!`);
       } else {
-        showToast("Bugungi natija saqlandi!");
-      }
-    });
-
-    document.getElementById("demoCubeBtn").addEventListener("click", () => {
-      const prevCubes = getMetrics().unlockedCubes;
-      state.logs.push({ date: todayISO(), status: "clean", urge: 2, energy: 4, weight: 72, trigger: "Muammo yo'q", lesson: "Sinov kuni" });
-      saveState();
-      render();
-      const newCubes = getMetrics().unlockedCubes;
-      if (newCubes > prevCubes && typeof confetti === "function") {
-        confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
-        showToast(`Yangi kubik ochildi (${newCubes}/8)!`);
-      } else {
-        showToast(`+1 toza kun qo'shildi (${state.logs.length} kun)`);
+        haptic("success");
+        showToast(idx >= 0 ? "Bugungi natija yangilandi!" : "Bugungi natija saqlandi! (+50 XP)");
       }
     });
 
     document.getElementById("addTaskBtn").addEventListener("click", () => {
       const inp = document.getElementById("newTaskInput");
-      const val = inp.value.trim();
+      const val = inp.value.trim().slice(0, 70);
       if (!val) return;
-      state.tasks.push({ id: Date.now(), title: val, done: false });
+      haptic("light");
+      state.tasks.push({ id: Date.now(), title: val, done: false, rewardedDate: "" });
       inp.value = "";
       saveState();
       render();
     });
 
-    // Breathing SOS timer
+    document.getElementById("demoCubeBtn").addEventListener("click", () => {
+      if (state.logs.length >= 120) return showToast("120 kun to'ldi!");
+      const prevCubes = getMetrics().unlockedCubes;
+      state.logs.push({ date: `Sinov-${state.logs.length + 1}`, status: "clean", urge: 2, energy: 5, weight: null, trigger: "Muammo yo'q", lesson: "", isDemo: true });
+      viewStage = getMetrics().stage;
+      saveState(); render();
+      const newCubes = getMetrics().unlockedCubes;
+      if (newCubes > prevCubes) {
+        haptic("success");
+        if (typeof confetti === "function") confetti({ particleCount: 90, spread: 80, origin: { y: 0.6 } });
+        showToast(`${newCubes}-kubik ochildi!`);
+      } else {
+        haptic("light"); showToast("+1 kun sinov qo'shildi");
+      }
+    });
+
+    document.getElementById("clearDemoBtn").addEventListener("click", () => {
+      haptic("warning");
+      state.logs = state.logs.filter(l => !l.isDemo);
+      viewStage = getMetrics().stage;
+      saveState(); render();
+      showToast("Sinov kunlari tozalandi");
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", async () => {
+      const json = JSON.stringify(state);
+      try {
+        await navigator.clipboard.writeText(json);
+        haptic("success");
+        showToast("Zaxira kodi nusxalandi!");
+      } catch (e) {
+        document.getElementById("importBox").classList.remove("hidden");
+        const ta = document.getElementById("importText");
+        ta.value = json;
+        ta.select();
+        showToast("Kod tayyor — nusxalab oling!");
+      }
+    });
+
+    document.getElementById("importToggleBtn").addEventListener("click", () => { document.getElementById("importBox").classList.toggle("hidden"); });
+
+    document.getElementById("importConfirmBtn").addEventListener("click", () => {
+      const raw = document.getElementById("importText").value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.logs)) throw new Error("Invalid");
+        state = sanitizeState(parsed);
+        viewStage = getMetrics().stage;
+        prefillTodayForms();
+        saveState(); render();
+        document.getElementById("importBox").classList.add("hidden");
+        document.getElementById("importText").value = "";
+        haptic("success");
+        showToast("Ma'lumotlar xavfsiz tiklandi!");
+      } catch (e) {
+        haptic("error");
+        showToast("Zaxira kodi noto'g'ri!");
+      }
+    });
+
+    // SOS Breathing + 2:00 Timer
     let breathTimer = null;
+    let sosTotalSec = 120;
+    const phases = [
+      { text: "Chuqur nafas oling...", scale: "scale-125", shadow: "shadow-emerald-400/60" },
+      { text: "Nafasni ushlab turing...", scale: "scale-125", shadow: "shadow-cyan-400/60" },
+      { text: "Sekin nafas chiqaring...", scale: "scale-90", shadow: "shadow-indigo-400/30" },
+      { text: "Tinchlaning...", scale: "scale-90", shadow: "shadow-slate-400/20" }
+    ];
+    function stopSosTimer() { if (breathTimer) clearInterval(breathTimer); breathTimer = null; }
+
     document.getElementById("sosBtn").addEventListener("click", () => {
+      haptic("warning");
       document.getElementById("sosModal").classList.remove("hidden");
-      let phase = 0;
-      let sec = 4;
-      const phases = [
-        { text: "Chuqur nafas oling...", scale: "scale-125" },
-        { text: "Nafasni ushlab turing...", scale: "scale-125" },
-        { text: "Sekin chiqaring...", scale: "scale-90" },
-        { text: "Bo'shashing...", scale: "scale-90" }
-      ];
+      let sec = 4, phaseIdx = 0;
+      sosTotalSec = 120;
       const orb = document.getElementById("breathOrb");
-      const bText = document.getElementById("breathText");
-      const bSec = document.getElementById("breathSec");
-      if (breathTimer) clearInterval(breathTimer);
-      orb.className = `breath-orb w-28 h-28 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-2xl shadow-emerald-500/40 ${phases[0].scale}`;
-      bText.textContent = phases[0].text;
-      bSec.textContent = sec;
+      const secEl = document.getElementById("breathSec");
+      const txtEl = document.getElementById("breathText");
+      const cdEl = document.getElementById("sosCountdown");
+      const applyPhase = () => {
+        const p = phases[phaseIdx];
+        txtEl.textContent = p.text;
+        orb.className = `breath-orb w-28 h-28 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-2xl ${p.shadow} ${p.scale}`;
+      };
+      applyPhase();
+      secEl.textContent = sec;
+      cdEl.textContent = "02:00";
+      stopSosTimer();
       breathTimer = setInterval(() => {
         sec--;
-        if (sec <= 0) {
-          phase = (phase + 1) % 4;
-          sec = 4;
-          orb.className = `breath-orb w-28 h-28 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-2xl shadow-emerald-500/40 ${phases[phase].scale}`;
-          bText.textContent = phases[phase].text;
+        if (sec <= 0) { sec = 4; phaseIdx = (phaseIdx + 1) % phases.length; haptic("light"); applyPhase(); }
+        secEl.textContent = sec;
+        if (sosTotalSec > 0) {
+          sosTotalSec--;
+          cdEl.textContent = `${String(Math.floor(sosTotalSec / 60)).padStart(2, "0")}:${String(sosTotalSec % 60).padStart(2, "0")}`;
         }
-        bSec.textContent = sec;
       }, 1000);
     });
 
-    document.getElementById("closeSosBtn").addEventListener("click", () => {
+    document.getElementById("waveWinBtn").addEventListener("click", () => {
+      stopSosTimer();
       document.getElementById("sosModal").classList.add("hidden");
-      if (breathTimer) clearInterval(breathTimer);
+      state.wavesSurvived = (state.wavesSurvived || 0) + 1;
+      saveState(); render(); haptic("success");
+      if (typeof confetti === "function") confetti({ particleCount: 70, spread: 70, origin: { y: 0.6 } });
+      showToast(`Qoyil! +25 XP! (${state.wavesSurvived} ta to'lqin)`);
     });
 
-    document.getElementById("closeCubeModalBtn").addEventListener("click", () => {
-      document.getElementById("cubeModal").classList.add("hidden");
-    });
+    document.getElementById("closeSosBtn").addEventListener("click", () => { stopSosTimer(); document.getElementById("sosModal").classList.add("hidden"); });
+    document.getElementById("closeCubeModalBtn").addEventListener("click", () => { document.getElementById("cubeModal").classList.add("hidden"); });
 
-    if (typeof lucide !== "undefined") lucide.createIcons();
+    loadInitialState();
     render();
+    if (state.focusEndAt > Date.now()) {
+      tickFocusTimer();
+      focusInterval = setInterval(tickFocusTimer, 1000);
+    }
+    if (window.lucide) window.lucide.createIcons();
   </script>
 </body>
 </html>
